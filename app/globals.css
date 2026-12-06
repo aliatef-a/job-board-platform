@@ -223,6 +223,35 @@
 
 /* ---------- Brutalist Primitives ---------- */
 
+@utility brutal-border {
+  border: 3px solid var(--border);
+}
+
+@utility brutal-border-thin {
+  border: 1px solid var(--border);
+}
+
+@utility brutal-shadow {
+  box-shadow: 5px 5px 0 0 var(--shadow-color, var(--ink));
+}
+
+@utility brutal-hover {
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 0 var(--shadow-color, var(--ink));
+  }
+
+  &:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
 /* Hard shadows */
 
 @utility shadow-hard-sm {
