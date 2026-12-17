@@ -1,27 +1,19 @@
 import Link from "next/link";
 
-type Props = { params: Promise<{ jobId: string }> };
+type Props = { 
+    params: Promise<{ jobId: string }>;
+};
 
-async function JobPage({ params }: Props) {
+async function JobDetailsPage({ params }: Props) {
     const { jobId } = await params;
+    console.log(jobId);
     return (
-        <section className="space-y-6">
-            <Link href="/dashboard/jobs" className="label-mono text-cobalt underline decoration-2 underline-offset-4">
-                Back to jobs
-            </Link>
-            <div className="border-[3px] border-ink bg-card p-5 shadow-hard-sm sm:p-8">
-                <p className="label-mono text-cobalt">Job listing</p>
-                <h1 className="display mt-2 text-4xl sm:text-5xl">Job {jobId}</h1>
-                <p className="mt-4 text-muted-foreground">This is the job page content.</p>
-                <Link
-                    href={`/dashboard/jobs/${jobId}/edit`}
-                    className="mt-6 inline-flex min-h-11 items-center border-[3px] border-ink bg-yellow px-4 py-2 text-sm font-extrabold uppercase tracking-wide shadow-hard-sm"
-                >
-                    Edit job
-                </Link>
-            </div>
-        </section>
-    );
+        <div>
+            <h1>Job Details</h1>
+            <Link className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600" href={`/dashboard/jobs/${jobId}/edit`}>Edit Job</Link>
+            <Link className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600" href={`/dashboard/jobs`}>Back to Jobs</Link>
+        </div>
+    )
 }
 
-export default JobPage
+export default JobDetailsPage;

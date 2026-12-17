@@ -1,4 +1,4 @@
-import { Badge } from "./badge";
+import { Badge } from '@/components/ui/badge';
 
 export const StatusBadge = ({ status }: { status: string }) => {
   const variantMap: Record<string, 'submitted' | 'review' | 'shortlist' | 'interview' | 'rejected'> = {
